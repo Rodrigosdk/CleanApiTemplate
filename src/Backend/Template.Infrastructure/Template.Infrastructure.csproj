@@ -7,6 +7,7 @@
     <ItemGroup>
       <!--#if (auth) -->
       <PackageReference Include="Konscious.Security.Cryptography.Argon2" />
+      <PackageReference Include="Microsoft.Extensions.Configuration" />
       <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" />
       <!--#endif -->
       <PackageReference Include="Microsoft.EntityFrameworkCore" />
