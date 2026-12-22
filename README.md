@@ -45,7 +45,7 @@ O **Template** é uma API backend gerada a partir do template `cleanapi`. Ela j�
 - Senhas armazenadas com **Argon2**
 - Login que devolve um **JWT** (HMAC-SHA256) com expiração configurável
 - Todos os endpoints exigem token por padrão (*fallback policy*); os públicos usam `[AllowAnonymous]`
-- Perfil do usuário autenticado em `GET /api/usuarios/perfil`
+- Perfil do usuário autenticado em `GET /api/users/profile`
 
 <!--#endif -->
 ### 🧱 Base pronta
@@ -229,31 +229,31 @@ A API ficará disponível em http://localhost:5045, com o Swagger em http://loca
 ## 🔌 Endpoints
 
 <!--#if (auth) -->
-### Autenticação — `/api/autenticacao`
+### Autenticação — `/api/auth`
 
 | Método | Rota | Descrição |
 | :---: | --- | --- |
-| `POST` | `/api/autenticacao/registrar` | Cadastra um usuário (público) |
-| `POST` | `/api/autenticacao/entrar` | Autentica e devolve o JWT (público) |
+| `POST` | `/api/auth/register` | Cadastra um usuário (público) |
+| `POST` | `/api/auth/login` | Autentica e devolve o JWT (público) |
 
-### Usuários — `/api/usuarios`
+### Usuários — `/api/users`
 
 | Método | Rota | Descrição |
 | :---: | --- | --- |
-| `GET` | `/api/usuarios/perfil` | Nome e e-mail do usuário autenticado |
+| `GET` | `/api/users/profile` | Nome e e-mail do usuário autenticado |
 
 ### Exemplo de uso
 
 ```bash
-curl -X POST http://localhost:8080/api/autenticacao/registrar \
+curl -X POST http://localhost:8080/api/auth/register \
   -H "Content-Type: application/json" \
   -d '{ "nome": "Maria Silva", "email": "maria@exemplo.com", "senha": "SenhaForte123" }'
 
-TOKEN=$(curl -s -X POST http://localhost:8080/api/autenticacao/entrar \
+TOKEN=$(curl -s -X POST http://localhost:8080/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{ "email": "maria@exemplo.com", "senha": "SenhaForte123" }' | jq -r .token)
 
-curl http://localhost:8080/api/usuarios/perfil -H "Authorization: Bearer $TOKEN"
+curl http://localhost:8080/api/users/profile -H "Authorization: Bearer $TOKEN"
 ```
 
 <!--#else -->
@@ -288,7 +288,7 @@ Todas as falhas seguem o mesmo contrato, com status HTTP coerente (`400`, `404`,
   "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
   "title": "Bad Request",
   "status": 400,
-  "instance": "/api/recurso",
+  "instance": "/api/resource",
   "errors": [
     "E-mail inválido."
   ],

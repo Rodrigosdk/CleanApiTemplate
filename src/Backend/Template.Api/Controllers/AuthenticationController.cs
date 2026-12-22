@@ -9,10 +9,10 @@ namespace Template.Api.Controllers;
 
 [ApiController]
 [AllowAnonymous]
-[Route("api/autenticacao")]
+[Route("api/auth")]
 public class AuthenticationController : ControllerBase
 {
-    [HttpPost("registrar")]
+    [HttpPost("register")]
     [ProducesResponseType<ResponseRegisteredUserJson>(StatusCodes.Status201Created)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest, ProblemJson.ContentType)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict, ProblemJson.ContentType)]
@@ -26,7 +26,7 @@ public class AuthenticationController : ControllerBase
         return StatusCode(StatusCodes.Status201Created, result);
     }
 
-    [HttpPost("entrar")]
+    [HttpPost("login")]
     [ProducesResponseType<ResponseLoginJson>(StatusCodes.Status200OK)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest, ProblemJson.ContentType)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status401Unauthorized, ProblemJson.ContentType)]

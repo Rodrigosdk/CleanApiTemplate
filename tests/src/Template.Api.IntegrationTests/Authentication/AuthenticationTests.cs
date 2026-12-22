@@ -17,7 +17,7 @@ namespace Template.Api.IntegrationTests.Authentication;
 
 public class AuthenticationTests(TemplateApplicationFactory factory) : BaseIntegrationTest(factory)
 {
-    private const string ProtectedUri = "/api/usuarios/perfil";
+    private const string ProtectedUri = "/api/users/profile";
 
     [Fact(DisplayName = nameof(Deve_RetornarNaoAutorizado_Quando_AcessarRecursoSemToken))]
     [Trait("Integration", "Autenticação - Acesso")]
@@ -58,9 +58,9 @@ public class AuthenticationTests(TemplateApplicationFactory factory) : BaseInteg
     public async Task Deve_PermitirAcesso_Quando_UsarTokenRecebidoAoEntrar()
     {
         var registration = RequestUserJsonBuilder.Build();
-        (await PostWithoutToken("/api/autenticacao/registrar", registration)).StatusCode.ShouldBe(HttpStatusCode.Created);
+        (await PostWithoutToken("/api/auth/register", registration)).StatusCode.ShouldBe(HttpStatusCode.Created);
         var loginResponse = await PostWithoutToken(
-            "/api/autenticacao/entrar",
+            "/api/auth/login",
             RequestLoginJsonBuilder.Build(registration.Email, registration.Senha));
         var login = await loginResponse.Content.ReadFromJsonAsync<ResponseLoginJson>(TestJson.Options);
         login.ShouldNotBeNull();
@@ -96,8 +96,8 @@ public class AuthenticationTests(TemplateApplicationFactory factory) : BaseInteg
         scheme.GetProperty("scheme").GetString().ShouldBe("bearer");
         var paths = document.GetProperty("paths");
         paths.GetProperty(ProtectedUri).GetProperty("get").TryGetProperty("security", out _).ShouldBeTrue();
-        paths.GetProperty("/api/autenticacao/entrar").GetProperty("post").TryGetProperty("security", out _).ShouldBeFalse();
-        paths.GetProperty("/api/autenticacao/registrar").GetProperty("post").TryGetProperty("security", out _).ShouldBeFalse();
+        paths.GetProperty("/api/auth/login").GetProperty("post").TryGetProperty("security", out _).ShouldBeFalse();
+        paths.GetProperty("/api/auth/register").GetProperty("post").TryGetProperty("security", out _).ShouldBeFalse();
     }
 
     private async Task<HttpResponseMessage> GetWithToken(string requestUri, string token)

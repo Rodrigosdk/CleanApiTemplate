@@ -6,10 +6,10 @@ using Template.Communication.Responses;
 namespace Template.Api.Controllers;
 
 [ApiController]
-[Route("api/usuarios")]
+[Route("api/users")]
 public class UsersController : ControllerBase
 {
-    [HttpGet("perfil")]
+    [HttpGet("profile")]
     [ProducesResponseType<ResponseUserProfileJson>(StatusCodes.Status200OK)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status401Unauthorized, ProblemJson.ContentType)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound, ProblemJson.ContentType)]
