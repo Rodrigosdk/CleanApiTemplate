@@ -10,6 +10,9 @@
       <PackageReference Include="Microsoft.Extensions.Configuration" />
       <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" />
       <!--#endif -->
+      <!--#if (auth || sqlserver) -->
+      <PackageReference Include="Microsoft.Bcl.Cryptography" />
+      <!--#endif -->
       <PackageReference Include="Microsoft.EntityFrameworkCore" />
       <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
       <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
