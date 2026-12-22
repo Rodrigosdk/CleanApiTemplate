@@ -10,6 +10,9 @@
         <PackageTags>dotnet-new;templates;webapi;clean-architecture;efcore;postgresql;sqlserver;mysql;jwt;opentelemetry</PackageTags>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
         <PackageReadmeFile>TEMPLATE.md</PackageReadmeFile>
+        <PackageProjectUrl>https://github.com/Rodrigosdk/CleanApiTemplate</PackageProjectUrl>
+        <RepositoryUrl>https://github.com/Rodrigosdk/CleanApiTemplate</RepositoryUrl>
+        <RepositoryType>git</RepositoryType>
 
         <IncludeBuildOutput>false</IncludeBuildOutput>
         <IncludeContentInPack>true</IncludeContentInPack>
