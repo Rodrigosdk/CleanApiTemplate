@@ -5,8 +5,8 @@ namespace Template.Api.IntegrationTests.Users;
 
 public abstract class UsersTestBase(TemplateApplicationFactory factory) : BaseIntegrationTest(factory)
 {
-    protected const string RegisterUri = "/api/autenticacao/registrar";
-    protected const string LoginUri = "/api/autenticacao/entrar";
+    protected const string RegisterUri = "/api/auth/register";
+    protected const string LoginUri = "/api/auth/login";
 
     protected Task<User> FindById(Guid id) =>
         DbContext.Users.IgnoreQueryFilters().AsNoTracking().SingleAsync(user => user.Id == id);

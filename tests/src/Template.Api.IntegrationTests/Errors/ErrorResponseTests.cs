@@ -82,7 +82,7 @@ public class ErrorResponseTests(TemplateApplicationFactory factory) : IClassFixt
     [Trait("Integration", "Erros - Formato único")]
     public async Task Deve_RetornarProblemDetails_Quando_RotaNaoExistir()
     {
-        var response = await factory.CreateClient().GetAsync("/api/rota-inexistente");
+        var response = await factory.CreateClient().GetAsync("/api/nonexistent-route");
 
         var problem = await ShouldBeProblem(response, HttpStatusCode.NotFound);
         Errors(problem).ShouldNotBeEmpty();
